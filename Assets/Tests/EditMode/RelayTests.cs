@@ -37,19 +37,19 @@ namespace LanternHollow.Tests
                 markerObj.transform.position = new Vector3(Tuning.Checkpoint1X, 0f, 0f);
                 onTriggerEnter.Invoke(player, new object[] { markerCollider });
                 Assert.AreEqual(Tuning.Checkpoint1X, player.CheckpointX,
-                    "Expected Checkpoint1X after first trigger call");
+                    $"Expected {Tuning.Checkpoint1X} (first relay) after first trigger call, got {player.CheckpointX}");
 
                 // Move marker to secondX and invoke OnTriggerEnter2D
                 markerObj.transform.position = new Vector3(secondX, 0f, 0f);
                 onTriggerEnter.Invoke(player, new object[] { markerCollider });
-                Assert.AreEqual(secondX, player.CheckpointX,
-                    $"Expected {secondX} after second trigger call");
+                Assert.AreEqual(Tuning.Checkpoint2X, player.CheckpointX,
+                    $"Expected {Tuning.Checkpoint2X} (second relay) after second trigger call, got {player.CheckpointX}");
 
                 // Move marker back to Checkpoint1X and invoke OnTriggerEnter2D
                 markerObj.transform.position = new Vector3(Tuning.Checkpoint1X, 0f, 0f);
                 onTriggerEnter.Invoke(player, new object[] { markerCollider });
-                Assert.AreEqual(secondX, player.CheckpointX,
-                    "Expected {secondX} after third trigger call (furthest relay remembered)");
+                Assert.AreEqual(Tuning.Checkpoint2X, player.CheckpointX,
+                    $"Expected {Tuning.Checkpoint2X} (furthest relay remembered) after third trigger call, got {player.CheckpointX}");
             }
             finally
             {
