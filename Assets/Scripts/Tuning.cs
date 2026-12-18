@@ -35,7 +35,7 @@ namespace LanternHollow
         public const float BoundaryThickness = 1f;
         public const float BoundaryHeight = 20f;
         public const float LeftBoundaryX = -0.5f;
-        public const float RightBoundaryX = 30.5f;
+        public const float RightBoundaryX = 30.5f + (SectorCount - 1) * SectorLength;
 
         // Obstacles (broken panels) - placed on floor segments
         public const float Obstacle1X = 3.8f;
@@ -77,7 +77,7 @@ namespace LanternHollow
         public const float CameraSize = 2.45f;
         public const float CameraSmoothSpeed = 10f;
         public const float CameraMinX = 3.3f;
-        public const float CameraMaxX = 26.7f;
+        public const float CameraMaxX = 26.7f + (SectorCount - 1) * SectorLength;
         public const float CameraY = 1.05f;
 
         // Spawn
