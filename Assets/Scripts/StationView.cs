@@ -139,8 +139,9 @@ namespace LanternHollow
                 else if (!box.isTrigger && b.size.x > b.size.y && box.gameObject != gameObject)
                     Deck(b);
             }
-            foreach (float x in new[]{Tuning.Checkpoint1X,Tuning.Checkpoint2X})
+            foreach (var cp in FindObjectsByType<Checkpoint>())
             {
+                float x = cp.transform.position.x;
                 float y = Tuning.FloorY + Tuning.FloorThickness*.5f;
                 Strip("Relay",x,y+.32f,.026f,.64f,Ink,4);
                 var light = Strip("Signal",x,y+.65f,.13f,.13f,Gold,5);
