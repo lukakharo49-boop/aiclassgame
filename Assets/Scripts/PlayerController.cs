@@ -214,7 +214,20 @@ namespace LanternHollow
 
             // Final exit trigger
             float exitY = Tuning.FloorY + Tuning.FloorThickness * 0.5f + Tuning.ExitColliderHeight * 0.5f;
-            CreateExit("Exit", new Vector3(Tuning.ExitX, exitY, 0f));
+            for (int s=1; s<Tuning.SectorCount; s++)
+            {
+                float offset=s*Tuning.SectorLength;
+                for(int i=0;i<3;i++)
+                {
+                    string suffix=s+"_"+i;
+                    float center=offset+Tuning.Floor1X+i*(Tuning.Floor2X-Tuning.Floor1X);
+                    CreateFloor("Deck"+suffix,new Vector3(center,Tuning.FloorY,0));
+                    CreateObstacle("Panel"+suffix,new Vector3(offset+Tuning.PanelX(s,i),obstacleY,0));
+                    float relay=i==0?Tuning.Checkpoint1X:i==1?Tuning.Checkpoint2X:Tuning.ThirdRelay-Tuning.SectorLength;
+                    CreateCheckpoint("Relay"+suffix,new Vector3(offset+relay,cpY,0));
+                }
+            }
+            CreateExit("Exit", new Vector3(Tuning.FinalX, exitY, 0f));
         }
 
         void CreateFloor(string name, Vector3 pos)
