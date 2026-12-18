@@ -15,7 +15,7 @@ namespace LanternHollow.Tests
                 {
                     float panelX = Tuning.PanelX(s, i);
                     float expected = Tuning.Floor1X + i * (Tuning.Floor2X - Tuning.Floor1X);
-                    Assert.AreWithinDistance(panelX, expected, 1.6f, $"Sector {s}, Lane {i}: PanelX={panelX:F2}, expected={expected:F2}");
+                    Assert.That(panelX, Is.EqualTo(expected).Within(1.6f), $"Sector {s}, Lane {i}");
                 }
             }
         }
