@@ -152,6 +152,23 @@ namespace LanternHollow
             speaker.playOnAwake = false;
             hop = Tone(290,610,.14f); drop = Tone(300,85,.28f);
             chime = Tone(660,990,.26f); dock = Tone(440,1320,.74f);
+            Sprite Prop(string key)
+            {
+                var tex = Resources.Load<Texture2D>(key);
+                return Sheet(tex,new Rect(0,0,tex.width,tex.height));
+            }
+            var cell = Prop("Cell");
+            var drone = Prop("Drone");
+            var dish = Prop("Dish");
+            var tug = Prop("Tug");
+            for (int s=0; s<Tuning.SectorCount; s++)
+            {
+                float offset = s*Tuning.SectorLength;
+                Draw("Power cell",cell,new Vector2(offset+Tuning.PanelX(s,0),1.2f),Vector2.one*.42f,Color.white,7);
+                Draw("Scout",drone,new Vector2(offset+9.75f,1.94f),Vector2.one*.68f,Color.white,-2);
+                Draw("Dish",dish,new Vector2(offset+12f,.29f),new Vector2(.95f,1f),new Color32(143,181,209,210),-4);
+                Draw("Tug",tug,new Vector2(offset+21f,2.1f),new Vector2(1.42f,1.2f),new Color32(178,208,239,220),-6);
+            }
             lastX = transform.position.x;
             LateUpdate();
         }
