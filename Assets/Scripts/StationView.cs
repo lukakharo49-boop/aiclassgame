@@ -246,7 +246,8 @@ namespace LanternHollow
             float w=Screen.width/scale,h=Screen.height/scale;
             RectFill(32,32,315,78,Ink);
             RectFill(32,32,5,78,Ice);
-            Caption(54,41,270,"01    /    ORBITAL YARD",24,Color.white,TextAnchor.MiddleLeft);
+            int sector = Mathf.Clamp(1 + Mathf.FloorToInt(pip.Position.x / Tuning.SectorLength),1,Tuning.SectorCount);
+            Caption(54,41,270,"SECTOR   " + sector.ToString("00") + "   /   " + Tuning.SectorCount,24,Color.white,TextAnchor.MiddleLeft);
             RectFill(56,86,265,5,new Color32(58,78,97,255));
             var fillW = 265f * Mathf.SmoothStep(0,1,won?1f:pip.Progress);
             RectFill(56,86,fillW,5,Ice);
