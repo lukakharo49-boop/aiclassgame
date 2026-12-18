@@ -56,6 +56,28 @@ namespace LanternHollow
         // Exit
         public const float ExitX = 28.5f;
 
+        // Sector layout
+        public const int SectorCount = 18;
+        public const float SectorLength = 31.5f;
+        public const float FinalX = ExitX + (SectorCount - 1) * SectorLength;
+        public const float ThirdRelay = 27.3f;
+
+        // Panel x positions per sector and lane
+        // Base x is Obstacle1X, Obstacle2X, Obstacle3X respectively
+        // For sector 0 return base x
+        // Otherwise add (((sector * (lane + 2) + lane) % 5) - 2) * 0.32f
+        // This gives five safe jump timings
+        public static float PanelX(int sector, int lane)
+        {
+            switch (sector)
+            {
+                case 0: return Obstacle1X;
+                case 1: return Obstacle2X;
+                case 2: return Obstacle3X;
+                default: return Obstacle1X + (((sector * (lane + 2) + lane) % 5) - 2) * 0.32f;
+            }
+        }
+
         // Camera
         public const float CameraSize = 2.45f;
         public const float CameraSmoothSpeed = 10f;
