@@ -69,13 +69,8 @@ namespace LanternHollow
         // This gives five safe jump timings
         public static float PanelX(int sector, int lane)
         {
-            switch (sector)
-            {
-                case 0: return Obstacle1X;
-                case 1: return Obstacle2X;
-                case 2: return Obstacle3X;
-                default: return Obstacle1X + (((sector * (lane + 2) + lane) % 5) - 2) * 0.32f;
-            }
+            float x = lane == 0 ? Obstacle1X : lane == 1 ? Obstacle2X : Obstacle3X;
+            return sector == 0 ? x : x + (((sector * (lane + 2) + lane) % 5) - 2) * 0.32f;
         }
 
         // Camera
