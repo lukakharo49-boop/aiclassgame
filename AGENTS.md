@@ -1,4 +1,4 @@
-# Lantern Hollow (Unity)
+# Orbital Yard (Unity, Lantern Hollow starter)
 2D platformer. Unity 6 (6000.6), C# 9.
 
 ## Commands (through the Coplay MCP tools)
@@ -14,6 +14,10 @@
 - Assets/Scripts/                 game code (assembly LanternHollow)
 - Assets/Tests/EditMode/          NUnit tests (assembly LanternHollow.Tests.EditMode)
 - Assets/Scenes/Main.unity        the level
+- PlayerController.cs for relays and physics
+- StationView.cs for visuals and tones
+- PipRun.cs for sprite pieces
+- Assets/Resources/ for the art
 
 ## Rules
 - All game numbers live in Assets/Scripts/Tuning.cs.
