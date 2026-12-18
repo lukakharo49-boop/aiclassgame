@@ -99,7 +99,7 @@ namespace LanternHollow
             }
             if (hasWon) return;
             SetInput(Input.GetAxisRaw("Horizontal"), Input.GetKeyDown(KeyCode.Space));
-            progress = Mathf.InverseLerp(Tuning.SpawnX, Tuning.ExitX, transform.position.x);
+            progress = Mathf.InverseLerp(Tuning.SpawnX, Tuning.FinalX, transform.position.x);
         }
 
         void SetInput(float direction, bool jump)
@@ -154,7 +154,7 @@ namespace LanternHollow
             rb.linearVelocity = Vector2.zero;
             rb.position = respawnPoint;
             transform.position = respawnPoint;
-            progress = Mathf.InverseLerp(Tuning.SpawnX, Tuning.ExitX, respawnPoint.x);
+            progress = Mathf.InverseLerp(Tuning.SpawnX, Tuning.FinalX, respawnPoint.x);
             cam.position = new Vector3(Mathf.Clamp(respawnPoint.x, Tuning.CameraMinX, Tuning.CameraMaxX), Tuning.CameraY, cam.position.z);
         }
 
